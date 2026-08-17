@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Operação Banco de Dados</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="comic-bg">
+        <div class="star s1">✦</div>
+        <div class="star s2">✦</div>
+        <div class="star s3">★</div>
+        <div class="burst b1"></div>
+        <div class="burst b2"></div>
+    </div>
+
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-badge">
+                ⚡
+            </div>
+
+            <div>
+                <span>TECHSOLUTIONS</span>
+                <strong>OPERAÇÃO BANCO DE DADOS</strong>
+            </div>
+
+        </div>
+
+        <button id="soundBtn" class="icon-btn">
+            🔊
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================
+             TELA INICIAL
+        ========================== -->
+
+        <section id="homeScreen" class="screen active">
+
+            <div class="hero-card">
+
+                <div class="hero-text">
+
+                    <div class="eyebrow">
+                        MISSÃO CRUD
+                    </div>
+
+                    <h1>
+                        Você consegue
+                        <br>
+                        <span>salvar o banco?</span>
+                    </h1>
+
+                    <p>
+                        Descubra qual operação usar em cada situação da TechSolutions.
+                    </p>
+
+                    <div class="crud-mini">
+
+                        <span class="c">
+                            🟢 INSERT
+                        </span>
+
+                        <span class="r">
+                            🔵 SELECT
+                        </span>
+
+                        <span class="u">
+                            🟡 UPDATE
+                        </span>
+
+                        <span class="d">
+                            🔴 DELETE
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-illustration">
+
+                    <div class="shield">
+                        CRUD
+                    </div>
+
+                    <div class="spark">
+                        ✦
+                    </div>
+
+                    <div class="spark two">
+                        ★
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="mode-grid">
+
+                <button class="mode-card student" id="studentBtn">
+
+                    <span class="mode-icon">
+                        🎮
+                    </span>
+
+                    <div>
+
+                        <span class="mode-title">
+                            ENTRAR NA MISSÃO
+                        </span>
+
+                        <small>
+                            Responder o quiz
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+                <button class="mode-card host" id="hostBtn">
+
+                    <span class="mode-icon">
+                        🏆
+                    </span>
+
+                    <div>
+
+                        <span class="mode-title">
+                            PAINEL DA SALA
+                        </span>
+
+                        <small>
+                            Ver ranking
+                        </small>
+
+                    </div>
+
+                </button>
+
+            </div>
+
+
+            <p class="tiny-note">
+                Uso em sala • cada participante entra pelo próprio celular
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             ENTRADA DO ALUNO
+        ========================== -->
+
+        <section id="joinScreen" class="screen">
+
+            <div class="panel">
+
+                <button class="back" data-back="homeScreen">
+                    ← voltar
+                </button>
+
+                <div class="panel-icon">
+                    🦸
+                </div>
+
+                <h2>
+                    Entre para a equipe
+                </h2>
+
+                <p>
+                    Digite seu nome e o código da sala.
+                </p>
+
+                <input
+                    id="playerName"
+                    maxlength="18"
+                    placeholder="Seu nome ou apelido"
+                >
+
+                <input
+                    id="roomCode"
+                    maxlength="8"
+                    placeholder="Código da sala"
+                    value="CRUD2026"
+                >
+
+                <button class="primary" id="joinBtn">
+                    ENTRAR NA MISSÃO ⚡
+                </button>
+
+                <p id="joinError" class="error"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             QUIZ
+        ========================== -->
+
+        <section id="quizScreen" class="screen">
+
+            <div class="quiz-head">
+
+                <div>
+
+                    <span class="mission-label">
+                        MISSÃO CRUD
+                    </span>
+
+                    <h2 id="questionCounter">
+                        Pergunta 1/6
+                    </h2>
+
+                </div>
+
+
+                <div class="score-box">
+                    ⭐
+                    <span id="score">
+                        0
+                    </span>
+                    pts
+                </div>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+
+            <div class="question-card">
+
+                <div class="question-tag" id="questionTag">
+                    DESAFIO
+                </div>
+
+                <h1 id="questionText"></h1>
+
+                <div id="answers" class="answers"></div>
+
+            </div>
+
+
+            <div id="feedback" class="feedback"></div>
+
+
+            <button id="nextBtn" class="primary next hidden">
+                PRÓXIMA ➜
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             RESULTADO
+        ========================== -->
+
+        <section id="resultScreen" class="screen">
+
+            <div class="result-card">
+
+                <div class="trophy">
+                    🏆
+                </div>
+
+                <div class="eyebrow">
+                    MISSÃO CONCLUÍDA
+                </div>
+
+                <h1 id="resultTitle">
+                    Mandou bem!
+                </h1>
+
+                <p id="resultText"></p>
+
+                <div class="final-score">
+
+                    <span id="finalScore">
+                        0
+                    </span>
+
+                    <small>
+                        pontos
+                    </small>
+
+                </div>
+
+                <div id="rankMessage" class="rank-message"></div>
+
+                <button class="primary" id="seeRankingBtn">
+                    VER RANKING 🏆
+                </button>
+
+                <button class="secondary" id="playAgainBtn">
+                    JOGAR NOVAMENTE
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LOGIN PROFESSOR
+        ========================== -->
+
+        <section id="hostLoginScreen" class="screen">
+
+            <div class="panel">
+
+                <button class="back" data-back="homeScreen">
+                    ← voltar
+                </button>
+
+                <div class="panel-icon">
+                    🏆
+                </div>
+
+                <h2>
+                    Painel da sala
+                </h2>
+
+                <p>
+                    Digite o código de professor.
+                </p>
+
+                <input
+                    id="hostPin"
+                    type="password"
+                    placeholder="PIN do professor"
+                >
+
+                <button class="primary" id="hostLoginBtn">
+                    ABRIR PAINEL
+                </button>
+
+                <p id="hostError" class="error"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PAINEL
+        ========================== -->
+
+        <section id="hostScreen" class="screen">
+
+            <div class="host-head">
+
+                <div>
+
+                    <span class="mission-label">
+                        PAINEL DO PROFESSOR
+                    </span>
+
+                    <h2>
+                        🏆 Ranking da sala
+                    </h2>
+
+                </div>
+
+                <div class="room-pill">
+
+                    Sala:
+
+                    <strong id="hostRoomCode">
+                        CRUD2026
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="host-actions">
+
+                <button
+                    class="secondary"
+                    id="refreshRankingBtn"
+                >
+                    ↻ Atualizar
+                </button>
+
+                <button
+                    class="danger"
+                    id="clearRankingBtn"
+                >
+                    🗑 Limpar ranking
+                </button>
+
+            </div>
+
+
+            <div class="leaderboard">
+
+                <div class="leader-row header">
+
+                    <span>#</span>
+
+                    <span>
+                        PARTICIPANTE
+                    </span>
+
+                    <span>
+                        PONTOS
+                    </span>
+
+                    <span>
+                        ACERTOS
+                    </span>
+
+                </div>
+
+
+                <div id="leaderboardRows"></div>
+
+            </div>
+
+
+            <div class="host-tip">
+
+                <strong>
+                    💡 Dica:
+                </strong>
+
+                deixe esta tela aberta no computador/projetor.
+                Os pontos dos celulares aparecem no ranking.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
